@@ -5,8 +5,8 @@ A config-only compatibility and balance patch for TRF UKAF. It normalizes helmet
 
 ## What It Changes
 
-- Rebalances **13 helmets** and **36 vests** across 3 component patches.
-- Hides **218 unique `CfgVehicles` classes** from Eden/Zeus placement using 218 component declarations.
+- Rebalances **13 helmets** and **38 vests** across 3 component patches.
+- Hides **263 unique `CfgVehicles` classes** from Eden/Zeus placement using 263 component declarations.
 - Changes config values only. This project contains no replacement models, textures, sounds, scripts or event handlers.
 - Does not change `scopeArsenal`, so wearable gear remains available in the Arsenal where the source addon exposes it.
 - See [Damage And Armor Reference](DAMAGE_INFO.md) for how ammunition and personal armor values interact under vanilla and ACE Medical damage handling.
@@ -56,8 +56,10 @@ The source vest classes did not declare a `Neck` block. The patch adds one, but 
 
 | Area | Property | From | To | Baseline status |
 | --- | --- | --- | --- | --- |
-| All target classes | `scope` | `2` | `1` | Verified |
-| 218 target classes | `scopeCurator` | `2` | `0` | Verified |
+| 262 target classes | `scope` | `2` | `1` | Verified |
+| UKAF_CBRN_MK5_Soldier | `scope` | `1` | `1` | Verified |
+| 262 target classes | `scopeCurator` | `2` | `0` | Verified |
+| UKAF_CBRN_MK5_Soldier | `scopeCurator` | `0` | `0` | Verified |
 
 ## Complete Addon Breakdown
 
@@ -85,6 +87,17 @@ TRF_FLIGHTSUIT_814SQN_TEX
 
 ```text
 TRF_CS95_FORDY_HS_G_U_TEX
+```
+
+### PJHQ Patches - TRF UKAF CBRN (`trf_ukaf_cbrn`)
+
+- Config patch: `PJHQ_Patch_TRFUKAF_CBRN`
+- Required addons: `PJHQ_Patch_TRFUKAF_Main`, `TRF_UKAF_CBRN`
+
+**Hidden from Eden/Zeus placement (1)**
+
+```text
+UKAF_CBRN_MK5_Soldier
 ```
 
 ### PJHQ Patches - TRF UKAF Revision (`trf_ukaf_revision`)
@@ -156,9 +169,53 @@ TRF_DRYSUIT_TEX
 - Config patch: `PJHQ_Patch_TRFUKAF_UNIFORMS`
 - Required addons: `PJHQ_Patch_TRFUKAF_Main`, `TRF_UKAF_UNIFORMS`
 
-**Hidden from Eden/Zeus placement (199)**
+**Hidden from Eden/Zeus placement (243)**
 
 ```text
+TRF_ARCTERYX_1RIF_G_T
+TRF_ARCTERYX_1RIF_NG_T
+TRF_ARCTERYX_1RY_G_T
+TRF_ARCTERYX_1RY_NG_T
+TRF_ARCTERYX_23PENG_G_T
+TRF_ARCTERYX_23PENG_NG_T
+TRF_ARCTERYX_2PARA_G_T
+TRF_ARCTERYX_2PARA_NG_T
+TRF_ARCTERYX_3SCOTS_G_T
+TRF_ARCTERYX_3SCOTS_NG_T
+TRF_ARCTERYX_G_T
+TRF_ARCTERYX_MERCIAN_G_T
+TRF_ARCTERYX_MERCIAN_NG_T
+TRF_ARCTERYX_NG_T
+TRF_ARCTERYX_RAFREG_G_T
+TRF_ARCTERYX_RAFREG_NG_T
+TRF_ARCTERYX_RMP_CDO_G_T
+TRF_ARCTERYX_RMP_CDO_NG_T
+TRF_ARCTERYX_RMP_G_T
+TRF_ARCTERYX_RMP_NG_T
+TRF_ARCTERYX_RMP156_CDO_G_T
+TRF_ARCTERYX_RMP156_CDO_NG_T
+TRF_ARCTERYX_RMP156_G_T
+TRF_ARCTERYX_RMP156_NG_T
+TRF_ARCTERYX_TRFPRSN_G_T
+TRF_ARCTERYX_TRFPRSN_NG_T
+TRF_CS95_23PENG_FS_G_U_TEX
+TRF_CS95_23PENG_FS_NG_U_TEX
+TRF_CS95_23PENG_HS_G_U_TEX
+TRF_CS95_23PENG_HS_NG_U_TEX
+TRF_CS95_23PENG_RS_G_U_TEX
+TRF_CS95_23PENG_RS_NG_U_TEX
+TRF_PCS_23PENG_FS_G_U_TEX
+TRF_PCS_23PENG_FS_NG_U_TEX
+TRF_PCS_23PENG_HS_G_U_TEX
+TRF_PCS_23PENG_HS_NG_U_TEX
+TRF_PCS_23PENG_RS_G_U_TEX
+TRF_PCS_23PENG_RS_NG_U_TEX
+TRF_SMOCK_23PENG_G_T
+TRF_SMOCK_23PENG_NG_T
+TRF_UBACS_23PENG_FS_G_T
+TRF_UBACS_23PENG_FS_NG_T
+TRF_UBACS_23PENG_HS_G_T
+TRF_UBACS_23PENG_HS_NG_T
 TRF_CS95_1RIF_FS_G_U_TEX
 TRF_CS95_1RIF_FS_NG_U_TEX
 TRF_CS95_1RIF_HS_G_U_TEX
@@ -365,7 +422,7 @@ TRF_UBACS_RMP_HS_NG_T
 - Config patch: `PJHQ_Patch_TRFUKAF_VIRTUS`
 - Required addons: `PJHQ_Patch_TRFUKAF_Main`, `TRF_UKAF_VIRTUS`
 
-**Vest armor (28)**
+**Vest armor (30)**
 
 ```text
 TRF_STV_Crew
@@ -379,6 +436,8 @@ TRF_STV_IC_2
 TRF_STV_IC_3
 TRF_STV_Medic
 TRF_STV_Pilot
+TRF_STV_RAY
+TRF_STV_RAY_2
 TRF_STV_Rifleman
 TRF_STV_Rifleman_2
 TRF_STV_Rifleman_3

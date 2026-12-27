@@ -1,0 +1,19 @@
+#include "\pjhq\patch_trfukaf\addons\main\placeable_macros.hpp"
+
+class CfgPatches {
+	class PJHQ_Patch_TRFUKAF_CBRN {
+		name = "PJHQ Patches - TRF UKAF CBRN";
+		author = "N. Home";
+		requiredVersion = 2.18;
+		requiredAddons[] = {"PJHQ_Patch_TRFUKAF_Main", "TRF_UKAF_CBRN"};
+		skipWhenMissingDependencies = 1;
+		units[] = {};
+		weapons[] = {};
+	};
+};
+
+class CfgVehicles {
+	class B_Soldier_base_F;
+
+	PJHQ_HIDE_PLACEABLE(UKAF_CBRN_MK5_Soldier);
+};

@@ -222,7 +222,8 @@ function sourceCandidates(files: AuditFile[]): { candidates: Record<AuditCategor
   }
 
   for (const vehicle of vehicles) {
-    if (!isSoldierUnit(vehicle, vehicles)) {
+    // Addons extend CAManBase with actions shared by all soldiers.
+    if (normalized(vehicle.configClass.name) === "camanbase" || !isSoldierUnit(vehicle, vehicles)) {
       continue;
     }
     const linkedItems = uniformItems.get(normalized(vehicle.configClass.name));

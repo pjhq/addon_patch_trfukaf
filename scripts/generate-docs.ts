@@ -217,7 +217,7 @@ function workshopClassList(label: string, classes: string[]): string {
   return [`[b]${label} (${classes.length})[/b]`, "[code]", ...classes, "[/code]", ""].join("\n");
 }
 
-function renderWorkshop(addons: AddonPatch[], changes: ConfigComparison): string {
+function renderWorkshop(addons: AddonPatch[], changes: ConfigComparison, compact = false): string {
   const helmets = addons.flatMap((addon) => addon.helmet);
   const vests = addons.flatMap((addon) => addon.vest);
   const hiddenDeclarations = addons.flatMap((addon) => addon.hidden);
@@ -274,9 +274,9 @@ function renderWorkshop(addons: AddonPatch[], changes: ConfigComparison): string
     "[h2]Eden And Zeus Visibility[/h2]",
     workshopChanges(changes.visibility),
     "",
-    ...(changes.unknownScopeCurator.length === 0 ? [] : ["[code]", ...changes.unknownScopeCurator, "[/code]", ""]),
+    ...(compact || changes.unknownScopeCurator.length === 0 ? [] : ["[code]", ...changes.unknownScopeCurator, "[/code]", ""]),
     "[h1]Complete Patch List[/h1]",
-    ...addonSections,
+    ...(compact ? [`[url=${repositoryUrl}]View all patched classes in the README[/url]`] : addonSections),
     "",
     "[h1]Source And Support[/h1]",
     `[url=${repositoryUrl}]Source code and full README[/url]`,
@@ -310,10 +310,13 @@ async function main(): Promise<void> {
   const history = await prepareHistory(root, refreshBaselines, addons);
   const releaseNotes = await readReleaseNotes(root, history?.versions.at(-1)?.version);
   const changes = await compareConfigs(root, addons, refreshBaselines);
+  const description = renderWorkshop(addons, changes, true);
+  if (Buffer.byteLength(description) >= 8000) throw new Error("Steam Workshop description must be under 8,000 bytes");
 
   const results = await Promise.all([
     updateFile("README.md", renderReadme(addons, changes), checkOnly),
     updateFile("WORKSHOP.md", renderWorkshop(addons, changes), checkOnly),
+    updateFile("WORKSHOP.txt", description, checkOnly),
     updateFile("CHANGELOG.md", renderChangelog(history, releaseNotes), checkOnly)
   ]);
   if (refreshBaselines && history && results.every(Boolean)) await saveHistory(root, history);

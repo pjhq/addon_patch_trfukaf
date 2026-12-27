@@ -4,6 +4,7 @@
   "type": "module",
   "module": "index.ts",
   "scripts": {
+    "publish": "bun run docs && hemtt publish",
     "start": "bun run extract && bun run audit && bun run docs:refresh",
     "build": "bun run audit && bun run docs:refresh",
     "check": "oxfmt --write && oxlint --type-aware --type-check --fix",

@@ -6,6 +6,10 @@
 - **Build for release**: `hemtt release`
 - **Check for errors**: `hemtt check`
 
+## Steam Workshop Publishing
+
+Run `bun run publish` from the repository root **only when the user explicitly asks to publish**. This regenerates the documentation and uploads the release and `WORKSHOP.txt` description to Steam Workshop. Builds, checks, commits and pushes do not authorize publishing.
+
 ## Patch Tool Commands
 
 Run these commands from the repository root. Install dependencies with `bun install`; Bun and HEMTT must be available on `PATH`.

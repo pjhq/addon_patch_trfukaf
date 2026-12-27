@@ -1,0 +1,61 @@
+[h1]PJHQ Patch - TRF UKAF[/h1]
+A config-only compatibility and balance patch for TRF UKAF. It normalizes armor protection and hides uniform-body CfgVehicles classes from Eden and Zeus placement.
+
+JOIN US TODAY:
+[url=https://pjhq.uk/?utm_source=steam_trfukaf&utm_medium=referral]Website[/url]
+[url=https://media.pjhq.uk/?utm_source=steam_trfukaf&utm_medium=referral]Media[/url]
+[url=https://discord.pjhq.uk/?utm_source=steam_trfukaf&utm_medium=referral]Discord[/url]
+
+[h1]Summary[/h1]
+[list]
+[*]Rebalances 13 helmets and 38 vests.
+[*]Hides 263 unique CfgVehicles classes from Eden/Zeus placement using 263 component declarations.
+[*]Leaves scopeArsenal unchanged, so source gear remains available in the Arsenal.
+[*]Changes config values only; no models, textures, sounds, scripts or event handlers are replaced.
+[/list]
+
+[h1]Requirements And Loading[/h1]
+[list]
+[*]Arma 3 version 2.18 or newer.
+[*]TRF UKAF and whichever TRF UKAF optional components you use.
+[*]Load this patch after TRF UKAF.
+[*]Patch components whose declared source dependency is missing are skipped.
+[/list]
+
+[h1]Exact Value Changes[/h1]
+[h2]Helmet Protection[/h2]
+[code]
+Head.armor: 24 -> 10
+Head.passThrough: 0.1 -> 0.5
+[/code]
+
+[h2]Vest Protection[/h2]
+[code]
+Neck.armor: inherited/unavailable -> 5
+Neck.passThrough: inherited/unavailable -> 0.4
+Chest.armor: 24 -> 15
+Chest.passThrough: 0.1 -> 0.2
+Diaphragm.armor: 24 -> 18
+Diaphragm.passThrough: 0.1 -> 0.2
+Abdomen.armor: 24 -> 15
+Abdomen.passThrough: 0.1 -> 0.2
+Body.armor: 24 -> 0
+Body.passThrough: 0.1 -> 0.2
+[/code]
+
+The source vests did not declare a Neck block. This patch adds one; inherited pre-patch Neck values are unavailable and are not guessed.
+
+[h2]Eden And Zeus Visibility[/h2]
+[code]
+262 target classes.scope: 2 -> 1
+UKAF_CBRN_MK5_Soldier.scope: 1 -> 1
+262 target classes.scopeCurator: 2 -> 0
+UKAF_CBRN_MK5_Soldier.scopeCurator: 0 -> 0
+[/code]
+
+[h1]Complete Patch List[/h1]
+[url=https://github.com/pjhq/addon_patch_trfukaf]View all patched classes in the README[/url]
+
+[h1]Source And Support[/h1]
+[url=https://github.com/pjhq/addon_patch_trfukaf]Source code and full README[/url]
+[url=https://github.com/pjhq/addon_patch_trfukaf/issues]Report an issue[/url]

@@ -103,7 +103,9 @@ export function tokenizeConfig(source: string): ConfigToken[] {
       tokens.push({ kind: "string", value, line: startLine });
       continue;
     }
-    if (isIdentifierStart(character)) {
+    // Arma class names can begin with digits, e.g. 1Rnd_HE_Grenade_shell.
+    const previous = tokens.at(-1)?.value;
+    if (isIdentifierStart(character) || (/\d/.test(character) && (previous === "class" || previous === ":"))) {
       const start = index;
       index += 1;
       while (index < source.length && isIdentifierPart(source[index] ?? "")) {

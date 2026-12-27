@@ -282,10 +282,7 @@ function visibilityChanges(
         if (!root) throw new Error(`Missing converted patch config for ${addon.directory}`);
         return extractVisibility(root, className);
       });
-  const scopeFrom = commonValue(
-    classNames.map((className) => snapshot.vehicles[className]?.scope),
-    "CfgVehicles.scope FROM"
-  );
+  const scopeGroups = Map.groupBy(classNames, (className) => snapshot.vehicles[className]?.scope);
   const scopeTo = commonValue(
     classNames.flatMap((className) => patched(className).map((value) => value.scope)),
     "CfgVehicles.scope TO"
@@ -302,7 +299,7 @@ function visibilityChanges(
         "CfgVehicles.scopeCurator TO"
       );
       return {
-        area: `${classes.length} target classes`,
+        area: classes.length === 1 ? first : `${classes.length} target classes`,
         property: "scopeCurator",
         from: displayValue(from),
         to: displayValue(to),
@@ -310,7 +307,16 @@ function visibilityChanges(
       };
     });
   return {
-    changes: [{ area: "All target classes", property: "scope", from: displayValue(scopeFrom), to: displayValue(scopeTo), status: "Verified" }, ...curatorChanges],
+    changes: [
+      ...Array.from(scopeGroups, ([from, classes]): ValueChange => ({
+        area: classes.length === 1 ? classes.join("") : `${classes.length} target classes`,
+        property: "scope",
+        from: displayValue(from),
+        to: displayValue(scopeTo),
+        status: from === undefined ? "Unavailable; inherited" : "Verified"
+      })),
+      ...curatorChanges
+    ],
     unknownScopeCurator: classNames.filter((className) => snapshot.vehicles[className]?.scopeCurator === undefined)
   };
 }
