@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "a3ref": {
+        "type": "local",
+        "command": ["bunx", "a3ref-mcp"]
+      }
+    }
+  }
+}
